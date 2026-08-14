@@ -1,0 +1,1372 @@
+<!doctype html><html lang="de"><head><meta charset=utf8><title>Prüfungswerkstatt C1</title><meta name="description" content="Vorbereitungskurs Goethe-Zertifikat C1 - vier Module, Strategien, 12-Wochen-Fahrplan."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+
+<style>
+:root{
+  --paper:#F1F2EE; --surface:#FFFFFF; --surface-2:#F7F8F5;
+  --ink:#14181A; --ink-2:#545D5F; --ink-3:#7E8788;
+  --rule:#DBDED7; --rule-strong:#C2C7BE;
+  --accent:#1D4E5A;
+  --m-lesen:#1D4E5A; --m-hoeren:#4B4478; --m-schreiben:#2C6248; --m-sprechen:#8A5222;
+  --ok:#2C6248; --bad:#9A3B2B; --ok-bg:#E7EFE9; --bad-bg:#F6E8E5;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","IBM Plex Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#101314; --surface:#181C1E; --surface-2:#1E2325;
+    --ink:#E7EAE5; --ink-2:#9BA4A4; --ink-3:#798283;
+    --rule:#2A3032; --rule-strong:#3B4346;
+    --accent:#82B7C2;
+    --m-lesen:#82B7C2; --m-hoeren:#ADA1DE; --m-schreiben:#7BBB99; --m-sprechen:#D9A469;
+    --ok:#7BBB99; --bad:#E08272; --ok-bg:#1B2A22; --bad-bg:#2E1E1B;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101314; --surface:#181C1E; --surface-2:#1E2325;
+  --ink:#E7EAE5; --ink-2:#9BA4A4; --ink-3:#798283;
+  --rule:#2A3032; --rule-strong:#3B4346;
+  --accent:#82B7C2;
+  --m-lesen:#82B7C2; --m-hoeren:#ADA1DE; --m-schreiben:#7BBB99; --m-sprechen:#D9A469;
+  --ok:#7BBB99; --bad:#E08272; --ok-bg:#1B2A22; --bad-bg:#2E1E1B;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; text-wrap:balance; margin:0; line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+/* ---------- shell ---------- */
+.shell{display:grid; grid-template-columns:16rem minmax(0,1fr); align-items:start}
+.rail{
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  border-right:1px solid var(--rule); background:var(--surface-2);
+  padding:1.75rem 1.25rem 3rem;
+  display:flex; flex-direction:column; gap:1.25rem;
+}
+.rail-brand{display:flex; flex-direction:column; gap:.2rem}
+.rail-brand b{font-family:var(--serif); font-size:1.05rem; font-weight:600; letter-spacing:.01em}
+.rail-brand span{font-family:var(--mono); font-size:.65rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+.rail nav{display:flex; flex-direction:column; gap:1rem}
+.rail-group{display:flex; flex-direction:column; gap:.15rem}
+.rail-group > b{
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:500; padding:0 0 .3rem;
+}
+.rail a{
+  text-decoration:none; color:var(--ink-2); font-size:.83rem; line-height:1.35;
+  padding:.28rem .5rem; border-left:2px solid transparent; border-radius:0 3px 3px 0;
+}
+.rail a:hover{color:var(--ink); background:var(--surface); border-left-color:var(--rule-strong)}
+
+.main{max-width:53rem; padding:0 2.5rem 6rem; margin:0 auto; width:100%}
+
+/* ---------- section ---------- */
+.sec{
+  padding:3rem 0; border-top:1px solid var(--rule);
+  display:flex; flex-direction:column; gap:1.15rem;
+}
+.sec:first-of-type{border-top:0}
+.eyebrow{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); display:flex; gap:.6rem; flex-wrap:wrap; align-items:baseline;
+}
+.eyebrow .dot{color:var(--rule-strong)}
+.sec h2{font-size:1.75rem}
+.sec h3{font-size:1.12rem; font-family:var(--sans); font-weight:650; letter-spacing:-.005em}
+.lead{font-size:1.05rem; color:var(--ink-2); max-width:40em}
+.sec p{max-width:40em}
+
+/* module tinting */
+.sec{--mod:var(--accent)}
+.sec[data-mod="lesen"]{--mod:var(--m-lesen)}
+.sec[data-mod="hoeren"]{--mod:var(--m-hoeren)}
+.sec[data-mod="schreiben"]{--mod:var(--m-schreiben)}
+.sec[data-mod="sprechen"]{--mod:var(--m-sprechen)}
+.sec[data-mod] .eyebrow strong{color:var(--mod); font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{padding:5rem 0 3.25rem; display:flex; flex-direction:column; gap:1.5rem}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.4rem); line-height:1.05; letter-spacing:-.015em}
+.hero .sub{font-size:1.15rem; color:var(--ink-2); max-width:36em}
+.hero-meta{
+  display:flex; gap:1.5rem; flex-wrap:wrap; font-family:var(--mono);
+  font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);
+  border-top:1px solid var(--rule); padding-top:1rem;
+}
+
+/* ---------- cards & grids ---------- */
+.grid{display:grid; gap:1rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+  padding:1.1rem 1.15rem; display:flex; flex-direction:column; gap:.5rem;
+}
+.card.railed{border-left:3px solid var(--mod,var(--accent))}
+.card h4{font-family:var(--sans); font-size:.95rem; font-weight:650; letter-spacing:-.005em}
+.card p, .card li{font-size:.9rem; color:var(--ink-2)}
+.card .num{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--mod,var(--accent)); font-weight:600;
+}
+
+ul.tight{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.3rem}
+ul.tight li::marker{color:var(--ink-3)}
+ul.plain{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem}
+ul.plain li{padding-left:1.05rem; position:relative; font-size:.9rem; color:var(--ink-2)}
+ul.plain li::before{
+  content:"—"; position:absolute; left:0; color:var(--mod,var(--rule-strong)); font-family:var(--mono); font-size:.8rem;
+}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto; border:1px solid var(--rule); border-radius:3px; background:var(--surface)}
+table{border-collapse:collapse; width:100%; min-width:32rem; font-size:.88rem}
+th,td{text-align:left; padding:.62rem .8rem; border-bottom:1px solid var(--rule); vertical-align:top}
+thead th{
+  font-family:var(--mono); font-size:.63rem; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:500; background:var(--surface-2);
+}
+tbody tr:last-child td{border-bottom:0}
+td.n, th.n{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td strong{font-weight:650}
+.tag{
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+  padding:.1rem .35rem; border:1px solid var(--rule-strong); border-radius:2px; color:var(--ink-2);
+  white-space:nowrap;
+}
+
+/* ---------- time bar ---------- */
+.bar{display:flex; width:100%; height:2.6rem; border-radius:3px; overflow:hidden; border:1px solid var(--rule)}
+.bar div{
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
+}
+.bar .b1{background:var(--m-lesen); width:32.5%}
+.bar .b2{background:var(--m-hoeren); width:20%}
+.bar .b3{background:var(--m-schreiben); width:37.5%}
+.bar .b4{background:var(--m-sprechen); width:10%}
+.bar-key{display:flex; gap:1.1rem; flex-wrap:wrap; font-family:var(--mono); font-size:.68rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.bar-key i{display:inline-block; width:.6rem; height:.6rem; border-radius:1px; margin-right:.35rem}
+
+/* ---------- redemittel ---------- */
+.rm{display:flex; flex-direction:column; gap:.55rem}
+.rm div{
+  font-family:var(--serif); font-size:.98rem; line-height:1.45;
+  padding-left:.85rem; border-left:2px solid var(--mod,var(--accent)); color:var(--ink);
+}
+.rm div span{color:var(--ink-3); font-family:var(--sans); font-size:.8rem; display:block; margin-top:.1rem}
+
+/* ---------- quiz ---------- */
+.quiz{background:var(--surface); border:1px solid var(--rule-strong); border-radius:3px; padding:1.3rem; display:flex; flex-direction:column; gap:1.4rem}
+.q{display:flex; flex-direction:column; gap:.6rem}
+.q > p.stem{font-weight:600; font-size:.97rem; color:var(--ink); max-width:none}
+.opts{display:flex; flex-direction:column; gap:.4rem}
+.opt{
+  font:inherit; font-size:.89rem; text-align:left; cursor:pointer; color:var(--ink);
+  background:var(--surface-2); border:1px solid var(--rule); border-radius:3px;
+  padding:.55rem .75rem; display:flex; gap:.6rem; align-items:baseline; transition:border-color .15s, background .15s;
+}
+.opt:hover:not([disabled]){border-color:var(--rule-strong)}
+.opt b{font-family:var(--mono); font-size:.72rem; color:var(--ink-3); flex:none}
+.opt[data-state="right"]{background:var(--ok-bg); border-color:var(--ok); color:var(--ink)}
+.opt[data-state="wrong"]{background:var(--bad-bg); border-color:var(--bad); color:var(--ink)}
+.opt[disabled]{cursor:default}
+.fb{font-size:.86rem; color:var(--ink-2); padding:.5rem .75rem; border-left:2px solid var(--rule-strong); display:none}
+.fb.on{display:block}
+.fb b{color:var(--ink); font-weight:650}
+
+/* ---------- fahrplan ---------- */
+.phase{display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:1rem; align-items:start;
+  padding:1rem 0; border-top:1px solid var(--rule)}
+.phase:first-child{border-top:0; padding-top:0}
+.phase .wk{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; padding-top:.15rem;
+}
+.phase .wk small{display:block; color:var(--ink-3); font-weight:400; letter-spacing:.06em; margin-top:.15rem}
+
+.note{
+  font-size:.85rem; color:var(--ink-2); background:var(--surface-2);
+  border:1px dashed var(--rule-strong); border-radius:3px; padding:.75rem .9rem; max-width:none;
+}
+.note b{color:var(--ink)}
+
+.foot{border-top:1px solid var(--rule); padding:2rem 0 0; font-size:.78rem; color:var(--ink-3); display:flex; flex-direction:column; gap:.35rem}
+.foot a{color:var(--ink-2)}
+
+@media (max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static; height:auto; border-right:0; border-bottom:1px solid var(--rule); padding:1.25rem 1.5rem}
+  .rail nav{display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:1rem}
+  .main{padding:0 1.5rem 4rem}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .g2,.g4{grid-template-columns:1fr}
+  .phase{grid-template-columns:1fr; gap:.5rem}
+  .bar div{font-size:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; scroll-behavior:auto !important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="shell">
+<aside class="rail">
+  <div class="rail-brand">
+    <b>Prüfungswerkstatt C1</b>
+    <span>Goethe-Zertifikat · modular</span>
+  </div>
+  <nav>
+    <div class="rail-group">
+      <b>Orientierung</b>
+      <a href="#niveau">Was C1 verlangt</a>
+      <a href="#sprung">Von B2 nach C1</a>
+      <a href="#ueberblick">Die Prüfung im Überblick</a>
+      <a href="#bewertung">Punkte &amp; Prädikate</a>
+      <a href="#quiz-format">Kontrolle: Format</a>
+    </div>
+    <div class="rail-group">
+      <b>Modul Lesen</b>
+      <a href="#lesen">Überblick · 65 Min</a>
+      <a href="#lesen-1">Teil 1 · Lückentext</a>
+      <a href="#lesen-2">Teil 2 · Fachartikel</a>
+      <a href="#lesen-3">Teil 3 · Sätze einfügen</a>
+      <a href="#lesen-4">Teil 4 · Zuordnung</a>
+      <a href="#lesestile">Vier Lesestile</a>
+      <a href="#quiz-lesen">Kontrolle: Lesen</a>
+    </div>
+    <div class="rail-group">
+      <b>Modul Hören</b>
+      <a href="#hoeren">Überblick · 40 Min</a>
+      <a href="#hoeren-teile">Die vier Teile</a>
+      <a href="#hoeren-strategie">Einmal oder zweimal</a>
+      <a href="#quiz-hoeren">Kontrolle: Hören</a>
+    </div>
+    <div class="rail-group">
+      <b>Modul Schreiben</b>
+      <a href="#schreiben">Überblick · 75 Min</a>
+      <a href="#schreiben-1">Teil 1 · Diskussionsbeitrag</a>
+      <a href="#redemittel-1">Redemittel Teil 1</a>
+      <a href="#register">Sprachliches Upgrade</a>
+      <a href="#schreiben-2">Teil 2 · E-Mail</a>
+      <a href="#schreiben-bew">Bewertung &amp; Fallen</a>
+      <a href="#quiz-schreiben">Kontrolle: Schreiben</a>
+    </div>
+    <div class="rail-group">
+      <b>Modul Sprechen</b>
+      <a href="#sprechen">Überblick · 20 Min</a>
+      <a href="#sprechen-1">Teil 1 · Vortrag</a>
+      <a href="#sprechen-2">Teil 2 · Diskussion</a>
+      <a href="#sprechen-bew">Bewertung</a>
+      <a href="#quiz-sprechen">Kontrolle: Sprechen</a>
+    </div>
+    <div class="rail-group">
+      <b>Der Weg dahin</b>
+      <a href="#fahrplan">12-Wochen-Fahrplan</a>
+      <a href="#routine">Die Wochenroutine</a>
+      <a href="#wortschatz">Wortschatzarbeit</a>
+      <a href="#themenfelder">Vier Themenfelder</a>
+      <a href="#pruefungstag">Am Prüfungstag</a>
+    </div>
+  </nav>
+</aside>
+
+<main class="main">
+
+<header class="hero">
+  <h1>Goethe-Zertifikat C1</h1>
+  <p class="sub">Ein Vorbereitungskurs für den Weg an die deutsche Hochschule: vier Module, vier Strategien, zwölf Wochen.</p>
+  <div class="hero-meta">
+    <span>4 Module · einzeln ablegbar</span>
+    <span>200 Minuten Prüfungszeit</span>
+    <span>Bestehensgrenze 60 %</span>
+  </div>
+</header>
+
+<!-- ============ ORIENTIERUNG ============ -->
+
+<section class="sec" id="niveau">
+  <div class="eyebrow"><strong>Orientierung</strong><span class="dot">·</span><span>Zielniveau</span></div>
+  <h2>Was auf der Stufe C1 wirklich verlangt wird</h2>
+  <p class="lead">C1 ist nicht „B2 mit mehr Vokabeln“. Es ist die Stufe, auf der Sprache zum Werkzeug für fachliches Denken wird — und genau das prüft das Zertifikat.</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Rezeption</span>
+      <h4>Implizites verstehen</h4>
+      <p>Lange, anspruchsvolle Texte erfassen — auch das, was <em>nicht</em> gesagt wird: Haltungen, Ironie, feine Nuancen zwischen zwei Meinungen.</p></div>
+    <div class="card railed"><span class="num">Produktion</span>
+      <h4>Klar strukturiert argumentieren</h4>
+      <p>Komplexe Sachverhalte gegliedert darstellen, Standpunkte abwägen und zu einem begründeten Schluss führen — spontan und flüssig.</p></div>
+    <div class="card railed"><span class="num">Register</span>
+      <h4>Den Ton treffen</h4>
+      <p>Zwischen Forumsbeitrag, formeller E-Mail und Seminarvortrag umschalten: Anrede, Höflichkeit, Distanz und Wortwahl passen zum Anlass.</p></div>
+    <div class="card railed"><span class="num">Beherrschung</span>
+      <h4>Fehler stören nicht mehr</h4>
+      <p>Kleinere Fehlgriffe sind erlaubt. Entscheidend ist, dass sie das Verständnis nicht beeinträchtigen — eine falsche Konjunktion wiegt schwerer als ein falscher Artikel.</p></div>
+  </div>
+  <p class="note"><b>Für das Studium:</b> Das Goethe-Zertifikat C1 weist Sprachkenntnisse auf der Stufe C1 des Gemeinsamen europäischen Referenzrahmens nach. Welche Nachweise Ihre Wunschhochschule konkret anerkennt, prüfen Sie bitte direkt bei der Hochschule bzw. beim Prüfungszentrum.</p>
+</section>
+
+<section class="sec" id="sprung">
+  <div class="eyebrow"><strong>Orientierung</strong><span class="dot">·</span><span>Der Sprung</span></div>
+  <h2>Von B2 nach C1: Was sich tatsächlich ändert</h2>
+  <p class="lead">Wer auf B2-Niveau in die Prüfung geht, scheitert selten am Wortschatz allein — sondern an Textlänge, Informationsdichte und Abstraktion.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Dimension</th><th>Auf B2</th><th>Auf C1</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Textsorten</strong></td><td>Bericht, Reportage, Alltagsartikel</td><td>Populärwissenschaftlicher Artikel, Kommentar, Expertenbeitrag</td></tr>
+        <tr><td><strong>Textlänge Lesen</strong></td><td class="n">ca. 1200 Wörter</td><td class="n">ca. 2000 Wörter in 65 Min</td></tr>
+        <tr><td><strong>Verstehen</strong></td><td>Explizite Aussagen</td><td>Implizite Haltungen, Nuancen, Ironie</td></tr>
+        <tr><td><strong>Satzbau</strong></td><td>Haupt- und Nebensatz</td><td>Partizipialattribut, erweiterter Infinitiv, Nominalstil</td></tr>
+        <tr><td><strong>Wortschatz</strong></td><td>Einzelwörter</td><td>Kollokationen, Nomen-Verb-Verbindungen, Wortfamilien</td></tr>
+        <tr><td><strong>Schreiben</strong></td><td>Meinung äußern</td><td>Argumentieren, abwägen, Gegenposition entkräften</td></tr>
+        <tr><td><strong>Sprechen</strong></td><td>Über Erfahrungen berichten</td><td>Vortrag halten, Nachfragen souverän beantworten</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Konsequenz für den Unterricht:</b> Die meiste Arbeit liegt nicht in der Prüfungstaktik, sondern im Ausbau von Wortschatz und Strukturen. Deshalb beginnt der Fahrplan mit Sprache — und nicht mit Modellsätzen.</p>
+</section>
+
+<section class="sec" id="ueberblick">
+  <div class="eyebrow"><strong>Orientierung</strong><span class="dot">·</span><span>Format</span></div>
+  <h2>Die Prüfung im Überblick</h2>
+  <p class="lead">Vier Module, die einzeln oder in Kombination abgelegt werden können. Jedes Modul zählt 100 Punkte und wird getrennt bestanden.</p>
+  <div class="bar" role="img" aria-label="Zeitanteile: Lesen 65, Hören 40, Schreiben 75, Sprechen 20 Minuten">
+    <div class="b1">Lesen 65</div><div class="b2">Hören 40</div><div class="b3">Schreiben 75</div><div class="b4">20</div>
+  </div>
+  <div class="bar-key">
+    <span><i style="background:var(--m-lesen)"></i>Lesen 65 Min</span>
+    <span><i style="background:var(--m-hoeren)"></i>Hören ca. 40 Min</span>
+    <span><i style="background:var(--m-schreiben)"></i>Schreiben 75 Min</span>
+    <span><i style="background:var(--m-sprechen)"></i>Sprechen ca. 20 Min</span>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Modul</th><th class="n">Teile</th><th class="n">Items</th><th class="n">Punkte</th><th class="n">Dauer</th><th>Form</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lesen</strong></td><td class="n">4</td><td class="n">30</td><td class="n">100</td><td class="n">65 Min</td><td>Gruppenprüfung, schriftlich</td></tr>
+        <tr><td><strong>Hören</strong></td><td class="n">4</td><td class="n">30</td><td class="n">100</td><td class="n">ca. 40 Min</td><td>Gruppenprüfung, schriftlich</td></tr>
+        <tr><td><strong>Schreiben</strong></td><td class="n">2</td><td class="n">—</td><td class="n">100</td><td class="n">75 Min</td><td>zwei freie Texte</td></tr>
+        <tr><td><strong>Sprechen</strong></td><td class="n">2</td><td class="n">—</td><td class="n">100</td><td class="n">ca. 20 Min</td><td>Paarprüfung, + 20 Min Vorbereitung</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="plain">
+    <li>Die drei schriftlichen Module dauern zusammen etwa <strong>180 Minuten</strong>; dazwischen liegt jeweils eine Pause von mindestens 15 Minuten.</li>
+    <li>Werden alle vier Module an einem Termin abgelegt, beginnt die Prüfung in der Regel mit <strong>Lesen</strong>; das mündliche Modul folgt zuletzt.</li>
+    <li>Wörterbücher und Mobiltelefone sind in keinem Modul erlaubt.</li>
+    <li>Das Übertragen der Lösungen auf den Antwortbogen ist Teil der Prüfungszeit: <strong>5 Minuten</strong> im Lesen, <strong>3 Minuten</strong> im Hören.</li>
+  </ul>
+</section>
+
+<section class="sec" id="bewertung">
+  <div class="eyebrow"><strong>Orientierung</strong><span class="dot">·</span><span>Bewertung</span></div>
+  <h2>Punkte, Prädikate und die 60-Prozent-Marke</h2>
+  <p class="lead">Jedes Modul wird für sich bestanden. Ein schwaches Modul zieht die anderen nicht mit hinunter — und kann später einzeln wiederholt werden.</p>
+  <div class="grid g2">
+    <div class="card railed">
+      <span class="num">Lesen &amp; Hören</span>
+      <h4>18 von 30 Items</h4>
+      <p>Jedes Item zählt einen Messpunkt. Die Messpunkte werden auf 100 Ergebnispunkte umgerechnet. Für das Bestehen sind mindestens 18 richtige Lösungen nötig — das entspricht 60 Punkten.</p>
+    </div>
+    <div class="card railed">
+      <span class="num">Schreiben &amp; Sprechen</span>
+      <h4>60 von 100 Punkten</h4>
+      <p>Bewertung durch zwei geschulte Bewertende nach festen Kriterien auf einer fünfstufigen Skala A–E. Aus beiden Bewertungen wird das arithmetische Mittel gebildet.</p>
+    </div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Prädikat</th><th class="n">Punkte</th><th>Bedeutung</th></tr></thead>
+      <tbody>
+        <tr><td><strong>sehr gut</strong></td><td class="n">100 – 90</td><td>Leistung klar über der Anforderung</td></tr>
+        <tr><td><strong>gut</strong></td><td class="n">89 – 80</td><td>Sicheres C1-Niveau</td></tr>
+        <tr><td><strong>befriedigend</strong></td><td class="n">79 – 70</td><td>C1 erreicht, mit Abstrichen</td></tr>
+        <tr><td><strong>ausreichend</strong></td><td class="n">69 – 60</td><td>Bestanden</td></tr>
+        <tr><td>nicht bestanden</td><td class="n">unter 60</td><td>Modul kann einzeln wiederholt werden</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Strategische Folge:</b> Wer in einem Modul deutlich schwächer ist, sollte es nicht „mitnehmen“, sondern gezielt vorbereiten und gegebenenfalls später ablegen. Die Modularität ist ein Werkzeug — nutzen Sie es bewusst.</p>
+</section>
+
+<section class="sec" id="quiz-format">
+  <div class="eyebrow"><strong>Kontrolle</strong><span class="dot">·</span><span>Prüfungsformat</span></div>
+  <h2>Wissenskontrolle: Kennen Sie das Format?</h2>
+  <div class="quiz" data-quiz>
+    <div class="q">
+      <p class="stem">1. Wie viele Punkte sind nötig, um das Modul Hören zu bestehen?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Das wären 50 % — die Bestehensgrenze liegt aber bei 60 %."><b>A</b><span>50 von 100 Punkten</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. 60 % entsprechen 18 von 30 richtig gelösten Items."><b>B</b><span>60 von 100 Punkten</span></button>
+        <button class="opt" data-c="0" data-why="70 Punkte ergäben bereits das Prädikat „befriedigend“ — bestanden ist man schon früher."><b>C</b><span>70 von 100 Punkten</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">2. Was gilt für die vier Module?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Das war beim alten, nicht-modularen Format so. Heute wird jedes Modul getrennt gewertet."><b>A</b><span>Alle Punkte werden addiert; entscheidend ist das Gesamtergebnis.</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Die Module können einzeln oder in Kombination abgelegt und einzeln wiederholt werden."><b>B</b><span>Jedes Modul wird einzeln bestanden und kann einzeln abgelegt werden.</span></button>
+        <button class="opt" data-c="0" data-why="Es gibt keine Reihenfolgepflicht über mehrere Termine hinweg; nur an einem gemeinsamen Prüfungstag beginnt man üblicherweise mit Lesen."><b>C</b><span>Die Module müssen in fester Reihenfolge abgelegt werden.</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">3. Wie viel Zeit steht vor dem Modul Sprechen zur Vorbereitung zur Verfügung?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Zu wenig. Für zwei Themen — Vortrag und Diskussion — wäre das kaum machbar."><b>A</b><span>10 Minuten</span></button>
+        <button class="opt" data-c="0" data-why="Nah dran, aber es sind 20 Minuten. Diese fünf Minuten mehr sind wertvoll — planen Sie sie ein."><b>B</b><span>15 Minuten</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. 20 Minuten unter Aufsicht, ohne Hilfsmittel. Notizen dürfen mit in den Prüfungsraum genommen werden."><b>C</b><span>20 Minuten</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESEN ============ -->
+
+<section class="sec" id="lesen" data-mod="lesen">
+  <div class="eyebrow"><strong>Modul Lesen</strong><span class="dot">·</span><span>65 Minuten</span><span class="dot">·</span><span>30 Items</span></div>
+  <h2>Lesen: vier Teile, vier verschiedene Aufgaben</h2>
+  <p class="lead">Insgesamt rund 2000 Wörter. Pro Item stehen rechnerisch zwei Minuten zur Verfügung — die Zeit pro Teil ist ein Vorschlag, keine Vorschrift.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="n">Teil</th><th>Textsorte</th><th>Aufgabenformat</th><th class="n">Items</th><th class="n">Wörter</th><th class="n">Zeit</th></tr></thead>
+      <tbody>
+        <tr><td class="n"><strong>1</strong></td><td>Populärwissenschaftlicher Artikel</td><td>Lückentext, Multiple Choice (4 Optionen)</td><td class="n">8</td><td class="n">ca. 320</td><td class="n">10 Min</td></tr>
+        <tr><td class="n"><strong>2</strong></td><td>Artikel mit hoher Informationsdichte</td><td>Multiple Choice (3 Optionen)</td><td class="n">7</td><td class="n">ca. 680</td><td class="n">20 Min</td></tr>
+        <tr><td class="n"><strong>3</strong></td><td>Kommentar oder Reportage</td><td>Sätze in Lücken einfügen</td><td class="n">8</td><td class="n">ca. 600</td><td class="n">20 Min</td></tr>
+        <tr><td class="n"><strong>4</strong></td><td>Drei Expertenbeiträge</td><td>Aussagen zuordnen</td><td class="n">7</td><td class="n">ca. 430</td><td class="n">15 Min</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Zeitplanung:</b> 10 + 20 + 20 + 15 = 65 Minuten. Darin enthalten sind bereits die 5 Minuten für den Antwortbogen. Wer Teil 2 überzieht, verliert die Zeit in Teil 4 — und dort sind sieben Punkte am schnellsten zu holen.</p>
+</section>
+
+<section class="sec" id="lesen-1" data-mod="lesen">
+  <div class="eyebrow"><strong>Lesen</strong><span class="dot">·</span><span>Teil 1</span><span class="dot">·</span><span>8 Items · 10 Min</span></div>
+  <h2>Teil 1 — Den Text mit Wörtern rekonstruieren</h2>
+  <p>Ein informativer Artikel von etwa 320 Wörtern über ein aktuelles Ereignis oder eine Entwicklung, mit acht Lücken. Für jede Lücke wählen Sie aus vier Optionen. Geprüft wird nicht Inhaltsverständnis allein, sondern <strong>Lexik und Struktur</strong>: Welches Wort passt grammatisch <em>und</em> semantisch?</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Vorgehen</span>
+      <h4>So arbeiten Sie</h4>
+      <ul class="tight">
+        <li>Zuerst den ganzen Text ohne Lücken lesen — Thema und Haltung erfassen.</li>
+        <li>Dann Lücke für Lücke: Was verlangt die <em>Satzstruktur</em>? Präposition, Konnektor, Verb?</li>
+        <li>Optionen einsetzen und laut mitlesen — der Rhythmus verrät oft die falsche Rektion.</li>
+        <li>Zum Schluss den vollständigen Text noch einmal prüfen.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Worauf zielen die Distraktoren</span>
+      <h4>Typische Fallen</h4>
+      <ul class="tight">
+        <li><strong>Rektion:</strong> <em>hinweisen auf</em> vs. <em>verweisen auf</em> vs. <em>hindeuten auf</em></li>
+        <li><strong>Konnektoren:</strong> <em>zwar … allerdings</em>, <em>indem</em> vs. <em>indessen</em></li>
+        <li><strong>Kollokation:</strong> <em>eine Rolle spielen</em>, nicht <em>machen</em></li>
+        <li><strong>Bedeutungsnuance:</strong> <em>erheblich</em> / <em>beträchtlich</em> / <em>ausschließlich</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lesen-2" data-mod="lesen">
+  <div class="eyebrow"><strong>Lesen</strong><span class="dot">·</span><span>Teil 2</span><span class="dot">·</span><span>7 Items · 20 Min</span></div>
+  <h2>Teil 2 — Hauptaussagen und Einzelinformationen</h2>
+  <p>Ein Sachtext von etwa 680 Wörtern zu einem wissenschaftlichen Thema von allgemeinem Interesse; sieben Multiple-Choice-Aufgaben mit je drei Optionen. Entscheidend: <strong>Die Reihenfolge der Items folgt der Chronologie des Textes.</strong></p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Strategie</span>
+      <h4>Item für Item mitwandern</h4>
+      <ul class="tight">
+        <li>Erst die Aufgaben lesen, dann den Text — Item 1 wird im ersten Textdrittel beantwortet.</li>
+        <li>Die relevante Textstelle im Text markieren, bevor Sie die Optionen vergleichen.</li>
+        <li>Jede Option gegen die Textstelle prüfen: Steht das wirklich da — oder klingt es nur plausibel?</li>
+        <li>Bei zwei scheinbar richtigen Optionen entscheidet ein einziges Wort: <em>immer</em>, <em>nur</em>, <em>vor allem</em>, <em>kaum</em>.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Distraktorentypen</span>
+      <h4>Warum falsche Optionen falsch sind</h4>
+      <ul class="tight">
+        <li><strong>Zu absolut:</strong> Der Text sagt „häufig“, die Option sagt „immer“.</li>
+        <li><strong>Wahr, aber nicht gefragt:</strong> Die Aussage steht im Text — nur an anderer Stelle.</li>
+        <li><strong>Weltwissen:</strong> Die Option ist sachlich richtig, kommt aber im Text nicht vor.</li>
+        <li><strong>Verdreht:</strong> Ursache und Wirkung vertauscht.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lesen-3" data-mod="lesen">
+  <div class="eyebrow"><strong>Lesen</strong><span class="dot">·</span><span>Teil 3</span><span class="dot">·</span><span>8 Items · 20 Min</span></div>
+  <h2>Teil 3 — Den Text mit Sätzen rekonstruieren</h2>
+  <p>Ein Kommentar oder eine Reportage zu einem kontroversen Thema. Aus <strong>zehn</strong> vorgegebenen Sätzen wählen Sie die passenden für acht Lücken — <strong>zwei Sätze passen nicht</strong>. Geprüft wird Ihr Verständnis der Textstruktur.</p>
+  <div class="grid g3">
+    <div class="card railed"><span class="num">Signal 1</span><h4>Verweiswörter</h4>
+      <p>Pronomen und Pronominaladverbien binden den Satz an das Davor: <em>dieser Ansatz, dabei, deshalb, jene, ein solcher</em>. Suchen Sie das Bezugswort im vorangehenden Satz.</p></div>
+    <div class="card railed"><span class="num">Signal 2</span><h4>Konnektoren</h4>
+      <p><em>Allerdings</em> verlangt einen Gegensatz davor, <em>folglich</em> eine Ursache, <em>zudem</em> ein gleichgerichtetes Argument. Der Konnektor sagt Ihnen, was rechts und links stehen muss.</p></div>
+    <div class="card railed"><span class="num">Signal 3</span><h4>Thema-Rhema</h4>
+      <p>Bekanntes steht vorn, Neues hinten. Das Neue eines Satzes wird zum Bekannten des nächsten — diese Kette prüft die Lösung zuverlässiger als das Gefühl.</p></div>
+  </div>
+  <p class="note"><b>Merksatz für den Unterricht:</b> Nie den Satz nach Inhalt allein wählen. Erst die Anschlussstelle grammatisch prüfen — dann inhaltlich bestätigen. Die zwei überzähligen Sätze sind meist inhaltlich passend, aber strukturell unmöglich.</p>
+</section>
+
+<section class="sec" id="lesen-4" data-mod="lesen">
+  <div class="eyebrow"><strong>Lesen</strong><span class="dot">·</span><span>Teil 4</span><span class="dot">·</span><span>7 Items · 15 Min</span></div>
+  <h2>Teil 4 — Meinungen erkennen und zuordnen</h2>
+  <p>Drei Expertenbeiträge (zusammen ca. 430 Wörter) zu einem gesellschaftlichen oder wissenschaftlichen Thema. Sieben Aussagen sind den drei Beiträgen zuzuordnen — <strong>zwei Aussagen passen zu keinem</strong>.</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Vorgehen</span>
+      <h4>Erst die Haltung, dann die Details</h4>
+      <ul class="tight">
+        <li>Jeden Beitrag einmal lesen und in <em>einem</em> Stichwort zusammenfassen: dafür / dagegen / differenziert.</li>
+        <li>Dann die Aussagen durchgehen und mit dieser Grobzuordnung filtern.</li>
+        <li>Erst zum Schluss die verbleibenden Aussagen im Detail prüfen.</li>
+        <li>Nichts leer lassen — es gibt keinen Punktabzug für falsche Lösungen.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Die Schlüsselfrage</span>
+      <h4>Paraphrase statt Wortgleichheit</h4>
+      <p>Die Aussagen wiederholen den Text nie wörtlich. Gesucht ist die inhaltliche Entsprechung:</p>
+      <ul class="tight">
+        <li>Text: <em>„… ist keineswegs erwiesen.“</em></li>
+        <li>Aussage: <em>„X zweifelt an der Belastbarkeit der Daten.“</em></li>
+      </ul>
+      <p>Wer nach gemeinsamen Wörtern sucht, fällt genau auf die Distraktoren herein.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lesestile" data-mod="lesen">
+  <div class="eyebrow"><strong>Lesen</strong><span class="dot">·</span><span>Strategie</span></div>
+  <h2>Vier Lesestile — und wann welcher gebraucht wird</h2>
+  <p class="lead">Das Modul prüft bewusst verschiedene Arten des Lesens. Wer alles gleich sorgfältig liest, verliert Zeit; wer alles überfliegt, verliert Punkte.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Lesestil</th><th>Frage</th><th>Wo geprüft</th></tr></thead>
+      <tbody>
+        <tr><td><strong>global</strong></td><td>Worum geht es überhaupt?</td><td>Teil 1, Teil 3</td></tr>
+        <tr><td><strong>suchend / selektiv</strong></td><td>Wo steht die eine Information?</td><td>Teil 2, Teil 4</td></tr>
+        <tr><td><strong>sorgfältig-genau</strong></td><td>Was genau steht da — und was nicht?</td><td>alle vier Teile</td></tr>
+        <tr><td><strong>rekonstruierend</strong></td><td>Wie hängt das zusammen?</td><td>Teil 1, Teil 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Übung</span><h4>Das 3-Minuten-Globallesen</h4>
+      <p>Nehmen Sie einen beliebigen Zeitungsartikel. Drei Minuten lesen, dann zuklappen und in <em>zwei Sätzen</em> zusammenfassen: Was ist die These, was ist der Beleg? Täglich — die Wirkung zeigt sich nach zwei Wochen.</p></div>
+    <div class="card railed"><span class="num">Übung</span><h4>Das Konnektoren-Diktat</h4>
+      <p>Löschen Sie in einem Artikel alle Konnektoren und lassen Sie sie rekonstruieren. Trainiert genau die Kompetenz, die Teil 1 und Teil 3 prüfen.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="quiz-lesen" data-mod="lesen">
+  <div class="eyebrow"><strong>Kontrolle</strong><span class="dot">·</span><span>Modul Lesen</span></div>
+  <h2>Wissenskontrolle: Lesen</h2>
+  <div class="quiz" data-quiz>
+    <div class="q">
+      <p class="stem">1. In Teil 3 sollen acht Sätze in Lücken eingefügt werden. Wie viele Sätze stehen zur Auswahl?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Dann gäbe es keine Distraktoren — die Aufgabe wäre ein reines Ausschlussverfahren."><b>A</b><span>Acht — für jede Lücke genau einer</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Zehn Sätze für acht Lücken: zwei passen nicht. Das verhindert das reine Ausschlussverfahren."><b>B</b><span>Zehn — zwei passen nicht</span></button>
+        <button class="opt" data-c="0" data-why="Zwölf wären es nicht; der Modellsatz sieht zehn Sätze vor."><b>C</b><span>Zwölf — vier passen nicht</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">2. Im Text steht: „Ein Zusammenhang zwischen beiden Faktoren ist bislang nicht zweifelsfrei belegt.“ Welche Aussage entspricht dem?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="„Nicht belegt“ heißt nicht „widerlegt“. Das ist der klassische Distraktor: aus fehlendem Beweis wird ein Gegenbeweis gemacht."><b>A</b><span>Die Forschung hat den Zusammenhang widerlegt.</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. „Bislang nicht zweifelsfrei belegt“ bedeutet: offen, ungeklärt — weder bewiesen noch widerlegt."><b>B</b><span>Der Zusammenhang gilt bisher als nicht gesichert.</span></button>
+        <button class="opt" data-c="0" data-why="Zu absolut. Das Wort „zweifelsfrei“ signalisiert gerade, dass es Hinweise geben mag — nur keinen sicheren Beweis."><b>C</b><span>Zwischen den Faktoren besteht kein Zusammenhang.</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">3. Sie haben in Teil 2 fünf Minuten überzogen. Was ist die beste Reaktion?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Teil 3 ist der aufwendigste Teil. Wer dort kürzt, verliert acht Items statt der Zeit."><b>A</b><span>Die Zeit in Teil 3 wieder einsparen</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Teil 4 ist am schnellsten zu bearbeiten, sobald die Grobhaltung der drei Beiträge steht — hier lässt sich Tempo machen, ohne Punkte zu riskieren."><b>B</b><span>Teil 3 normal bearbeiten und in Teil 4 Tempo machen</span></button>
+        <button class="opt" data-c="0" data-why="Die fünf Minuten für den Antwortbogen sind fest eingeplant. Wer sie streicht, riskiert unübertragene Lösungen — der teuerste Fehler überhaupt."><b>C</b><span>Die fünf Minuten für den Antwortbogen streichen</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HÖREN ============ -->
+
+<section class="sec" id="hoeren" data-mod="hoeren">
+  <div class="eyebrow"><strong>Modul Hören</strong><span class="dot">·</span><span>ca. 40 Minuten</span><span class="dot">·</span><span>30 Items</span></div>
+  <h2>Hören: authentisches Sprechtempo, vier Textsorten</h2>
+  <p class="lead">Rund 2300 Wörter Hörtext. Das Sprechtempo entspricht dem von Muttersprachlerinnen und Muttersprachlern — es wird nicht verlangsamt.</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Einmal hören</span>
+      <h4>Teil 1 und Teil 3</h4>
+      <p>Hier zählt die Vorbereitung <em>vor</em> dem Hören. Sie lesen die Items in einer festen Pause und wissen beim ersten Ton genau, worauf Sie warten.</p>
+    </div>
+    <div class="card railed"><span class="num">Zweimal hören</span>
+      <h4>Teil 2 und Teil 4</h4>
+      <p>Erster Durchgang: verstehen und markieren, was sicher ist. Zweiter Durchgang: nur noch die offenen Items — nicht alles noch einmal.</p>
+    </div>
+  </div>
+  <p class="note"><b>Am Ende von Teil 4</b> stehen innerhalb der Prüfungszeit drei Minuten zur Verfügung, um die Lösungen auf den Antwortbogen zu übertragen. Wer währenddessen noch grübelt, verliert Punkte, die bereits gelöst waren.</p>
+</section>
+
+<section class="sec" id="hoeren-teile" data-mod="hoeren">
+  <div class="eyebrow"><strong>Hören</strong><span class="dot">·</span><span>Die vier Teile</span></div>
+  <h2>Was in jedem Teil zu tun ist</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="n">Teil</th><th>Textsorte</th><th>Aufgabe</th><th class="n">Items</th><th class="n">Wörter</th><th class="n">Hören</th><th class="n">Lesezeit</th></tr></thead>
+      <tbody>
+        <tr><td class="n"><strong>1</strong></td><td>Podcast: drei Rezensionen</td><td>Aussagen einem der drei besprochenen Titel zuordnen</td><td class="n">6</td><td class="n">ca. 420</td><td class="n">einmal</td><td class="n">60 Sek</td></tr>
+        <tr><td class="n"><strong>2</strong></td><td>Radio-Interview, dialogisch</td><td>stimmt / stimmt nicht / kommt nicht vor</td><td class="n">9</td><td class="n">ca. 620</td><td class="n">zweimal</td><td class="n">60 Sek</td></tr>
+        <tr><td class="n"><strong>3</strong></td><td>Diskussion: Moderation + zwei Fachleute</td><td>Multiple Choice, in vier Abschnitten zu je 2 Items</td><td class="n">8</td><td class="n">ca. 710</td><td class="n">einmal</td><td class="n">30 Sek je Abschnitt</td></tr>
+        <tr><td class="n"><strong>4</strong></td><td>Vortrag, monologisch</td><td>Multiple Choice</td><td class="n">7</td><td class="n">ca. 540</td><td class="n">zweimal</td><td class="n">90 Sek</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Teil 2 · die Falle</span>
+      <h4>„kommt nicht vor“ richtig erkennen</h4>
+      <p>Die dritte Option ist keine Notlösung, sondern eine eigene Antwort. Prüfen Sie: Wurde das Thema <em>überhaupt</em> angesprochen? Wenn ja, aber anders — dann ist es „stimmt nicht“. Nur wenn es gar nicht vorkommt, ist es die dritte Option.</p>
+    </div>
+    <div class="card railed"><span class="num">Teil 3 · die Struktur</span>
+      <h4>Vier Abschnitte, vier Neuanfänge</h4>
+      <p>Der Text wird in vier etwa gleich langen Abschnitten gehört, mit je 30 Sekunden Lesezeit davor. Verpasste Items aus Abschnitt 1 sind verloren — aber Abschnitt 2 beginnt sauber neu. Nicht hängenbleiben.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hoeren-strategie" data-mod="hoeren">
+  <div class="eyebrow"><strong>Hören</strong><span class="dot">·</span><span>Strategie</span></div>
+  <h2>Notizentechnik und Hörsignale</h2>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Vor dem Hören</span>
+      <h4>Die Lesezeit ist Prüfungszeit</h4>
+      <ul class="tight">
+        <li>In den Items die <em>Schlüsselwörter</em> unterstreichen — nicht ganze Sätze lesen.</li>
+        <li>Bei jedem Item innerlich fragen: Welches <em>eine</em> Wort entscheidet hier?</li>
+        <li>Mögliche Paraphrasen vorwegnehmen: <em>teuer → kostenintensiv, kaum finanzierbar</em>.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Während des Hörens</span>
+      <h4>Hörsignale, die eine Antwort ankündigen</h4>
+      <ul class="tight">
+        <li><strong>Korrektur:</strong> <em>Also, genauer gesagt … / Um es anders zu formulieren …</em></li>
+        <li><strong>Widerspruch:</strong> <em>Da würde ich widersprechen … / Das sehe ich anders.</em></li>
+        <li><strong>Gewichtung:</strong> <em>Entscheidend ist aber … / Was dabei oft übersehen wird …</em></li>
+        <li><strong>Einschränkung:</strong> <em>… allerdings nur dann, wenn …</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card railed">
+    <span class="num">Notizensystem</span>
+    <h4>Kurzschrift, die im Prüfungsraum funktioniert</h4>
+    <p>Notieren Sie nie ganze Wörter. Ein festes, kleines Zeichensystem ist schneller als jede Abkürzung, die man erst erfinden muss:</p>
+    <ul class="plain">
+      <li><b>+</b> Vorteil, Argument dafür &nbsp;·&nbsp; <b>−</b> Nachteil, Einwand</li>
+      <li><b>→</b> Folge, deshalb &nbsp;·&nbsp; <b>≠</b> Widerspruch, aber</li>
+      <li><b>!</b> Meinung der sprechenden Person &nbsp;·&nbsp; <b>?</b> unsicher, im zweiten Durchgang prüfen</li>
+      <li>Personen nur mit Initialen: <b>M</b> = Moderation, <b>E1/E2</b> = Fachleute</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="quiz-hoeren" data-mod="hoeren">
+  <div class="eyebrow"><strong>Kontrolle</strong><span class="dot">·</span><span>Modul Hören</span></div>
+  <h2>Wissenskontrolle: Hören</h2>
+  <div class="quiz" data-quiz>
+    <div class="q">
+      <p class="stem">1. Welche Teile des Moduls Hören werden nur <em>einmal</em> gehört?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Umgekehrt: Teil 2 und Teil 4 werden zweimal gehört."><b>A</b><span>Teil 2 und Teil 4</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Teil 1 (Podcast) und Teil 3 (Diskussion) werden einmal gehört — dort entscheidet die Vorbereitung in der Lesezeit."><b>B</b><span>Teil 1 und Teil 3</span></button>
+        <button class="opt" data-c="0" data-why="Nein — die Hälfte der Aufnahmen wird einmal, die andere Hälfte zweimal gehört."><b>C</b><span>Alle vier Teile</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">2. In Teil 2 sagt die interviewte Person nichts zum Thema Finanzierung. Das Item lautet: „Die Finanzierung ist gesichert.“ Was kreuzen Sie an?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="„Stimmt nicht“ setzt voraus, dass im Text etwas Gegenteiliges gesagt wurde. Schweigen ist kein Widerspruch."><b>A</b><span>stimmt nicht</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Wenn das Thema im Hörtext gar nicht vorkommt, ist genau diese Option die richtige Antwort — nicht die Notlösung."><b>B</b><span>kommt nicht vor</span></button>
+        <button class="opt" data-c="0" data-why="Nichts anzukreuzen kostet sicher einen Punkt. Es gibt keinen Abzug für falsche Lösungen — raten Sie im Zweifel immer."><b>C</b><span>gar nichts ankreuzen</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">3. Was ist im zweiten Hördurchgang von Teil 4 die beste Strategie?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Alles noch einmal gleich intensiv zu hören überlastet die Aufmerksamkeit und gefährdet die bereits sicheren Antworten."><b>A</b><span>Den gesamten Text noch einmal genauso konzentriert hören</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Der zweite Durchgang gehört den offenen und unsicheren Items. Die im ersten Durchgang markierten Antworten nur noch beiläufig bestätigen."><b>B</b><span>Gezielt auf die offen gebliebenen Items hören</span></button>
+        <button class="opt" data-c="0" data-why="Zu früh. Für das Übertragen sind am Ende von Teil 4 eigens drei Minuten vorgesehen — nutzen Sie den zweiten Durchgang zum Hören."><b>C</b><span>Schon die Lösungen auf den Antwortbogen übertragen</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHREIBEN ============ -->
+
+<section class="sec" id="schreiben" data-mod="schreiben">
+  <div class="eyebrow"><strong>Modul Schreiben</strong><span class="dot">·</span><span>75 Minuten</span><span class="dot">·</span><span>100 Punkte</span></div>
+  <h2>Schreiben: zwei Texte, zwei Register</h2>
+  <p class="lead">Ein öffentlicher Diskussionsbeitrag und eine (halb-)formelle E-Mail. Die Gesamtlänge beider Texte soll mindestens 350 Wörter betragen.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="n">Teil</th><th>Textsorte</th><th>Register</th><th class="n">Umfang</th><th class="n">Zeit</th><th class="n">Punkte</th></tr></thead>
+      <tbody>
+        <tr><td class="n"><strong>1</strong></td><td>Diskussionsbeitrag für ein Internetforum</td><td>neutral, öffentlich</td><td class="n">ca. 230 W</td><td class="n">50 Min</td><td class="n">60</td></tr>
+        <tr><td class="n"><strong>2</strong></td><td>E-Mail an eine unbekannte Person</td><td>(halb-)formell, Sie-Form</td><td class="n">ca. 120 W</td><td class="n">25 Min</td><td class="n">40</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Wichtig:</b> Die Wörter werden nur gezählt, wenn der Text geschätzt unter 50 % des geforderten Umfangs liegt. In diesem Fall — und bei Themaverfehlung — wird die Aufgabenerfüllung mit 0 Punkten bewertet, und damit der gesamte Teil. Zu kurz schreiben ist der teuerste Fehler im Modul.</p>
+</section>
+
+<section class="sec" id="schreiben-1" data-mod="schreiben">
+  <div class="eyebrow"><strong>Schreiben</strong><span class="dot">·</span><span>Teil 1</span><span class="dot">·</span><span>230 Wörter · 50 Min</span></div>
+  <h2>Teil 1 — Der Diskussionsbeitrag</h2>
+  <p>Sie schalten sich in eine öffentliche Diskussion in einem Internetforum ein. Vorgegeben sind ein Thema und <strong>vier Inhaltspunkte</strong> — jeder davon ist eine eigene Sprachhandlung, etwa: erklären, argumentieren, Gründe nennen, eine Alternative erläutern.</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Aufbau</span>
+      <h4>Fünf Blöcke auf 230 Wörter</h4>
+      <ul class="tight">
+        <li><strong>Einleitung</strong> (ca. 30 W): Thema aufgreifen, Kontroverse benennen.</li>
+        <li><strong>Inhaltspunkt 1</strong> (ca. 45 W)</li>
+        <li><strong>Inhaltspunkt 2</strong> (ca. 45 W)</li>
+        <li><strong>Inhaltspunkt 3</strong> (ca. 45 W)</li>
+        <li><strong>Inhaltspunkt 4 + Schluss</strong> (ca. 60 W): Alternative, dann eigenes Fazit.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Zeitplan</span>
+      <h4>50 Minuten einteilen</h4>
+      <ul class="tight">
+        <li><strong>5 Min</strong> — Inhaltspunkte in Stichworten planen. Nie ohne Plan schreiben.</li>
+        <li><strong>35 Min</strong> — Reinschrift direkt auf den Antwortbogen.</li>
+        <li><strong>10 Min</strong> — Kontrolle: Verbendstellung, Genus, Kommas, Wiederholungen.</li>
+      </ul>
+      <p>Es gibt keine Zeit für einen Entwurf und eine Reinschrift. Wer zweimal schreibt, wird nicht fertig.</p>
+    </div>
+  </div>
+  <div class="card railed">
+    <span class="num">Argumentationskern</span>
+    <h4>Das Vier-Schritt-Muster für jeden Absatz</h4>
+    <ul class="plain">
+      <li><strong>These</strong> — Was behaupte ich? <em>Ausschlaggebend sollte in erster Linie die persönliche Eignung sein.</em></li>
+      <li><strong>Begründung</strong> — Warum? <em>Denn wer sich für sein Fach begeistert, hält auch Rückschläge aus.</em></li>
+      <li><strong>Beispiel</strong> — Woran sieht man das? <em>In meinem Umfeld etwa …</em></li>
+      <li><strong>Schlussfolgerung</strong> — Was folgt daraus? <em>Insofern greift eine rein ökonomische Betrachtung zu kurz.</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="redemittel-1" data-mod="schreiben">
+  <div class="eyebrow"><strong>Schreiben</strong><span class="dot">·</span><span>Redemittel</span></div>
+  <h2>Redemittel für den Diskussionsbeitrag</h2>
+  <p class="lead">Diese Wendungen sollen automatisiert sein — abrufbar ohne Nachdenken, damit die Denkzeit dem Inhalt gehört.</p>
+  <div class="grid g2">
+    <div class="card railed">
+      <h4>Einleiten</h4>
+      <div class="rm">
+        <div>In jüngster Zeit wird kontrovers darüber diskutiert, ob …</div>
+        <div>Die Frage, ob …, beschäftigt zunehmend die Öffentlichkeit.</div>
+        <div>Kaum ein Thema wird derzeit so heftig debattiert wie …</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Standpunkt beziehen</h4>
+      <div class="rm">
+        <div>Meines Erachtens spricht vieles dafür, dass …</div>
+        <div>Ich bin der festen Überzeugung, dass …</div>
+        <div>Aus meiner Sicht greift dieser Einwand zu kurz.</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Argumentieren und belegen</h4>
+      <div class="rm">
+        <div>Ein gewichtiges Argument dafür ist, dass …</div>
+        <div>Dies lässt sich am Beispiel … verdeutlichen.<span>gehobener als „zum Beispiel“</span></div>
+        <div>Hinzu kommt, dass …<span>Verbendstellung beachten</span></div>
+        <div>Nicht zuletzt spielt … eine entscheidende Rolle.</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Abwägen und einschränken</h4>
+      <div class="rm">
+        <div>Zwar …, allerdings darf nicht übersehen werden, dass …</div>
+        <div>So berechtigt dieser Einwand auch sein mag — …<span>Konzessivsatz, sehr C1</span></div>
+        <div>Dem ist jedoch entgegenzuhalten, dass …</div>
+        <div>Dies gilt allerdings nur unter der Voraussetzung, dass …</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Alternativen darstellen</h4>
+      <div class="rm">
+        <div>Eine durchaus überlegenswerte Alternative bestünde darin, …</div>
+        <div>Statt … anzustreben, wäre es sinnvoller, …</div>
+        <div>Denkbar wäre ebenso, dass …<span>Konjunktiv II als Distanzmittel</span></div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Schließen</h4>
+      <div class="rm">
+        <div>Abschließend lässt sich festhalten, dass …</div>
+        <div>Alles in allem überwiegen für mich die Argumente, die …</div>
+        <div>Letztlich wird man kaum umhinkommen, … abzuwägen.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="register" data-mod="schreiben">
+  <div class="eyebrow"><strong>Schreiben</strong><span class="dot">·</span><span>Sprachliche Mittel</span></div>
+  <h2>Das sprachliche Upgrade von B2 auf C1</h2>
+  <p class="lead">Bewertet wird zuerst das <em>Spektrum</em> — wie differenziert die Mittel eingesetzt werden — und erst danach die Fehlerfreiheit. Diese Umformungen heben eine Leistung sichtbar.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Struktur</th><th>B2-Formulierung</th><th>C1-Formulierung</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Nominalstil</strong></td><td>Weil die Kosten steigen, …</td><td>Aufgrund steigender Kosten …</td></tr>
+        <tr><td><strong>Passiversatz</strong></td><td>Das kann nicht gemacht werden.</td><td>Das lässt sich nicht umsetzen. / ist nicht umsetzbar.</td></tr>
+        <tr><td><strong>Partizipialattribut</strong></td><td>eine Entwicklung, die schon lange andauert</td><td>eine seit Langem andauernde Entwicklung</td></tr>
+        <tr><td><strong>Konzession</strong></td><td>Aber das ist nicht immer so.</td><td>Dies trifft freilich nicht ausnahmslos zu.</td></tr>
+        <tr><td><strong>Nomen-Verb-Verbindung</strong></td><td>Man entscheidet darüber.</td><td>Darüber wird eine Entscheidung getroffen.</td></tr>
+        <tr><td><strong>Konjunktiv II</strong></td><td>Vielleicht ist es besser, …</td><td>Sinnvoller wäre es, … / Es empfähle sich, …</td></tr>
+        <tr><td><strong>Erweiterter Infinitiv</strong></td><td>Man muss beachten, dass …</td><td>Zu beachten ist dabei, dass …</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g3">
+    <div class="card railed"><span class="num">Konnektoren · Gegensatz</span>
+      <ul class="plain"><li>allerdings</li><li>indessen</li><li>demgegenüber</li><li>gleichwohl</li><li>nichtsdestotrotz</li></ul></div>
+    <div class="card railed"><span class="num">Konnektoren · Folge</span>
+      <ul class="plain"><li>folglich</li><li>infolgedessen</li><li>mithin</li><li>somit</li><li>aus diesem Grund</li></ul></div>
+    <div class="card railed"><span class="num">Konnektoren · Ergänzung</span>
+      <ul class="plain"><li>zudem</li><li>darüber hinaus</li><li>überdies</li><li>nicht zuletzt</li><li>ferner</li></ul></div>
+  </div>
+  <p class="note"><b>Warnung vor Übertreibung:</b> Ein Text, der jede zweite Zeile mit <em>nichtsdestotrotz</em> beginnt, wirkt nicht souverän, sondern auswendig gelernt. Bewertet wird der <em>flexible</em> Einsatz — Variation schlägt Seltenheit.</p>
+</section>
+
+<section class="sec" id="schreiben-2" data-mod="schreiben">
+  <div class="eyebrow"><strong>Schreiben</strong><span class="dot">·</span><span>Teil 2</span><span class="dot">·</span><span>120 Wörter · 25 Min</span></div>
+  <h2>Teil 2 — Die (halb-)formelle E-Mail</h2>
+  <p>Sie schreiben an eine Person, zu der Sie <em>kein</em> vertrautes Verhältnis haben — in der Sie-Form, im formellen Register. Meist geht es um eine Beschwerde, eine Bitte oder einen Vorschlag im beruflichen Umfeld. Vorgegeben sind in der Regel drei Inhaltspunkte.</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Aufbau</span>
+      <h4>Fünf Schritte auf 120 Wörter</h4>
+      <ul class="tight">
+        <li><strong>Anrede:</strong> <em>Sehr geehrte Frau …,</em> — danach klein weiterschreiben.</li>
+        <li><strong>Anlass:</strong> Warum schreibe ich?</li>
+        <li><strong>Inhaltspunkte:</strong> je ein bis zwei Sätze, in der vorgegebenen Reihenfolge.</li>
+        <li><strong>Erwartung:</strong> Was soll geschehen?</li>
+        <li><strong>Gruß:</strong> <em>Mit freundlichen Grüßen</em> + Name.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Häufigster Punktverlust</span>
+      <h4>Der übersprungene Höflichkeitspunkt</h4>
+      <p>Verlangt die Aufgabe, „Verständnis für Sachzwänge zu zeigen“, und der Text tut das nicht, gilt diese Sprachhandlung als <strong>nicht erfüllt</strong> — auch wenn der Text insgesamt höflich klingt. Jeden Inhaltspunkt einzeln abhaken.</p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card railed">
+      <h4>Anliegen und Verständnis</h4>
+      <div class="rm">
+        <div>mit diesem Schreiben möchte ich auf … zu sprechen kommen.</div>
+        <div>Ich habe durchaus Verständnis dafür, dass …<span>der Höflichkeitspunkt, den viele vergessen</span></div>
+        <div>Mir ist bewusst, dass die Entscheidung organisatorischen Zwängen geschuldet war.</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Problem, Bitte und Vorschlag</h4>
+      <div class="rm">
+        <div>Gleichwohl möchte ich Sie darauf aufmerksam machen, dass …</div>
+        <div>Dies erschwert meine Arbeit insofern, als …</div>
+        <div>Ich möchte daher vorschlagen, …<span>freundlicher als „Ich fordere“</span></div>
+        <div>Ich wäre Ihnen sehr verbunden, wenn Sie … prüfen könnten.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="schreiben-bew" data-mod="schreiben">
+  <div class="eyebrow"><strong>Schreiben</strong><span class="dot">·</span><span>Bewertung</span></div>
+  <h2>Wie bewertet wird — und wo Punkte verloren gehen</h2>
+  <p class="lead">Vier Kriterien pro Teil, jeweils auf einer fünfstufigen Skala von A bis E. A und B liegen auf dem Niveau C1, C und D darunter, E ist nicht bewertbar.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Kriterium</th><th>Gefragt wird</th><th class="n">Teil 1</th><th class="n">Teil 2</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Erfüllung</strong></td><td>Sind alle Inhaltspunkte umgesetzt? Stimmt das Register?</td><td class="n">14 P</td><td class="n">10 P</td></tr>
+        <tr><td><strong>Kohärenz</strong></td><td>Ist der Text wirkungsvoll gegliedert und verknüpft?</td><td class="n">14 P</td><td class="n">10 P</td></tr>
+        <tr><td><strong>Wortschatz</strong></td><td>Wie breit und wie treffend sind die sprachlichen Mittel?</td><td class="n">16 P</td><td class="n">10 P</td></tr>
+        <tr><td><strong>Strukturen</strong></td><td>Wie komplex und wie korrekt ist der Satzbau?</td><td class="n">16 P</td><td class="n">10 P</td></tr>
+        <tr><td>Summe</td><td></td><td class="n"><strong>60 P</strong></td><td class="n"><strong>40 P</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Punktverlust</span>
+      <h4>Die vier häufigsten Fehler</h4>
+      <ul class="tight">
+        <li>Ein Inhaltspunkt wird übersehen oder nur gestreift.</li>
+        <li>Der Text ist deutlich zu kurz — unter 50 % bedeutet 0 Punkte für den Teil.</li>
+        <li>Falsches Register: umgangssprachliche Wendungen in der formellen E-Mail.</li>
+        <li>Immer derselbe Satzanfang: <em>Ich denke … Ich finde … Ich glaube …</em></li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Punktgewinn</span>
+      <h4>Was eine A-Bewertung auszeichnet</h4>
+      <ul class="tight">
+        <li>Variierende Satzanfänge — Adverbial, Nebensatz, Präpositionalgruppe.</li>
+        <li>Korrekte Nomen-Verb-Verbindungen: <em>in Aussicht stellen, Verständnis zeigen</em>.</li>
+        <li>Flexible Verknüpfung: <em>nicht nur … sondern auch, sowohl … als auch, insofern als</em>.</li>
+        <li>Fehler bleiben vereinzelt und stören den Lesefluss nicht.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="quiz-schreiben" data-mod="schreiben">
+  <div class="eyebrow"><strong>Kontrolle</strong><span class="dot">·</span><span>Modul Schreiben</span></div>
+  <h2>Wissenskontrolle: Schreiben</h2>
+  <div class="quiz" data-quiz>
+    <div class="q">
+      <p class="stem">1. Welche Formulierung ist im Diskussionsbeitrag stilistisch am stärksten?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Verständlich, aber B2-Niveau: einfacher Kausalsatz, alltäglicher Wortschatz. Im Kriterium „Strukturen“ bringt das keine Spitzenbewertung."><b>A</b><span>Weil die Kosten immer weiter steigen, können sich viele das nicht leisten.</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Nominalstil („Angesichts stetig steigender Kosten“) plus Passiversatz („sieht sich außerstande“) — genau das Spektrum, das im Kriterium „Strukturen“ eine A-Bewertung trägt."><b>B</b><span>Angesichts stetig steigender Kosten sieht sich ein wachsender Teil der Bevölkerung außerstande, …</span></button>
+        <button class="opt" data-c="0" data-why="Überladen und unnatürlich. Gehäufte Schachtelsätze wirken auswendig gelernt; bewertet wird der flexible, nicht der maximale Einsatz."><b>C</b><span>Nichtsdestotrotz, wobei man auch sagen muss, dass, obwohl die Kosten steigen, …</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">2. Ihr Text in Teil 1 hat nur 100 statt der geforderten 230 Wörter. Was folgt daraus?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Es gibt keinen pauschalen Abzug — die Regel ist deutlich strenger."><b>A</b><span>Ein Abzug von einigen Punkten in der Erfüllung</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Unter 50 % des geforderten Umfangs wird die Aufgabenerfüllung mit 0 Punkten bewertet — und damit der gesamte Teil 1, also 60 der 100 Punkte."><b>B</b><span>Der gesamte Teil 1 wird mit 0 Punkten bewertet</span></button>
+        <button class="opt" data-c="0" data-why="Nein. Die Wortzahl wird geprüft, sobald der Verdacht besteht, dass der Text unter 50 % liegt."><b>C</b><span>Nichts — es zählt allein die sprachliche Qualität</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">3. Die Aufgabe in Teil 2 verlangt: „Eröffnen Sie Ihr Schreiben höflich, indem Sie Verständnis für Sachzwänge zeigen.“ Ihr Text beginnt mit einer freundlichen Anrede und kommt sofort zur Beschwerde. Wie wird das bewertet?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Höflicher Ton allein genügt nicht. Verlangt war eine konkrete Sprachhandlung — Verständnis für die Sachzwänge zu äußern."><b>A</b><span>Erfüllt — der Ton ist ja höflich</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Wird die geforderte Sprachhandlung nicht realisiert, gilt dieser Inhaltspunkt als nicht erfüllt und kostet Punkte im Kriterium „Erfüllung“."><b>B</b><span>Dieser Inhaltspunkt gilt als nicht erfüllt</span></button>
+        <button class="opt" data-c="0" data-why="Zu streng. Nur bei Themaverfehlung oder deutlicher Unterlänge fällt der ganze Teil auf 0 — ein fehlender Inhaltspunkt senkt die Stufe, löscht aber nicht alles."><b>C</b><span>Der ganze Teil 2 wird mit 0 Punkten bewertet</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPRECHEN ============ -->
+
+<section class="sec" id="sprechen" data-mod="sprechen">
+  <div class="eyebrow"><strong>Modul Sprechen</strong><span class="dot">·</span><span>ca. 20 Minuten</span><span class="dot">·</span><span>100 Punkte</span></div>
+  <h2>Sprechen: Vortrag und Diskussion</h2>
+  <p class="lead">In der Regel eine Paarprüfung mit zwei Prüfenden. Davor: 20 Minuten Vorbereitung unter Aufsicht, ohne Hilfsmittel.</p>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Teil 1 · ca. 7 Min pro Person</span>
+      <h4>Vortrag halten</h4>
+      <p>Zwei Themen stehen zur Wahl, eines wird ausgewählt. Der Rahmen: ein Seminar zu aktuellen Fragen. Nach dem Vortrag stellen die Gesprächspartnerin bzw. der Gesprächspartner <em>und</em> eine prüfende Person Nachfragen.</p>
+    </div>
+    <div class="card railed"><span class="num">Teil 2 · ca. 5 Min für beide</span>
+      <h4>Diskussion führen</h4>
+      <p>Ein kontroverses Thema wird gemeinsam diskutiert, meist mit einem kurzen Impulstext und drei Leitpunkten. In der Einzelprüfung übernimmt eine prüfende Person die Rolle der Gesprächspartnerin.</p>
+    </div>
+  </div>
+  <div class="card railed">
+    <span class="num">Die 20 Minuten Vorbereitung</span>
+    <h4>So teilen Sie die Vorbereitungszeit ein</h4>
+    <ul class="plain">
+      <li><strong>2 Min</strong> — Thema wählen. Nicht das interessantere, sondern das, zu dem Ihnen sofort drei Argumente einfallen.</li>
+      <li><strong>10 Min</strong> — Vortrag gliedern: Einstieg, drei Punkte, Fazit. Nur Stichwörter notieren.</li>
+      <li><strong>5 Min</strong> — Diskussionsthema durchdenken: eigene Position plus ein Gegenargument, das Sie entkräften können.</li>
+      <li><strong>3 Min</strong> — Die drei bis vier Redemittel notieren, die Sie sicher verwenden wollen.</li>
+    </ul>
+    <p>Die Notizen dürfen mit in den Prüfungsraum. Gesprochen wird aber frei — <strong>Ablesen kostet Punkte</strong> in Flüssigkeit und Interaktion.</p>
+  </div>
+</section>
+
+<section class="sec" id="sprechen-1" data-mod="sprechen">
+  <div class="eyebrow"><strong>Sprechen</strong><span class="dot">·</span><span>Teil 1</span><span class="dot">·</span><span>Vortrag</span></div>
+  <h2>Teil 1 — Der Vortrag im Seminar</h2>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Struktur</span>
+      <h4>Vier Schritte, die immer tragen</h4>
+      <ul class="tight">
+        <li><strong>Ankündigen:</strong> Thema nennen <em>und die Gliederung vorwegnehmen</em>. Das wirkt souverän und verschafft Denkzeit.</li>
+        <li><strong>Einstieg:</strong> ein konkretes Beispiel, eine Zahl oder eine eigene Beobachtung.</li>
+        <li><strong>Argumente:</strong> zwei Punkte dafür, ein Gegenpunkt — abwägen statt behaupten.</li>
+        <li><strong>Fazit:</strong> eigene Position, mit Blick nach vorn.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Redemittel</span>
+      <h4>Gliedern und lenken</h4>
+      <div class="rm">
+        <div>Das Thema meines Vortrags lautet …</div>
+        <div>Ich werde zunächst …, anschließend … und schließlich …</div>
+        <div>Lassen Sie mich das an einem Beispiel verdeutlichen.</div>
+        <div>Damit komme ich zum zweiten Punkt.</div>
+        <div>Zusammenfassend lässt sich sagen, dass …</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Nachfragen</span>
+      <h4>Souverän auf Fragen reagieren</h4>
+      <div class="rm">
+        <div>Das ist ein wichtiger Einwand. Ich würde ihn so beantworten: …</div>
+        <div>Wenn ich Sie richtig verstehe, meinen Sie …?<span>Zeit gewinnen und Verständnis sichern</span></div>
+        <div>Darauf bin ich vorhin nur kurz eingegangen — genauer gesagt …</div>
+      </div>
+    </div>
+    <div class="card railed"><span class="num">Übung</span>
+      <h4>Die Aufnahme-Routine</h4>
+      <p>Einmal wöchentlich: 20 Minuten Vorbereitung, dann vier Minuten frei sprechen und aufnehmen. Beim Anhören nur auf <em>eine</em> Sache achten — in Woche 1 die Gliederungssignale, in Woche 2 die Füllwörter, in Woche 3 die Satzmelodie. Alles gleichzeitig zu korrigieren funktioniert nicht.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sprechen-2" data-mod="sprechen">
+  <div class="eyebrow"><strong>Sprechen</strong><span class="dot">·</span><span>Teil 2</span><span class="dot">·</span><span>Diskussion</span></div>
+  <h2>Teil 2 — Die Diskussion</h2>
+  <p>Bewertet wird hier nicht <em>Kohärenz</em>, sondern <strong>Interaktion</strong>: Gehen Sie auf die andere Person ein? Nehmen Sie deren Argumente auf? Ein perfekter Monolog bringt in Teil 2 weniger Punkte als ein echtes Gespräch.</p>
+  <div class="grid g2">
+    <div class="card railed">
+      <h4>Zustimmen und weiterführen</h4>
+      <div class="rm">
+        <div>Da stimme ich Ihnen zu, würde aber noch ergänzen, dass …</div>
+        <div>Genau diesen Punkt halte ich für entscheidend, weil …</div>
+        <div>Sie sprechen etwas Wichtiges an: …</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Höflich widersprechen</h4>
+      <div class="rm">
+        <div>Da sehe ich es etwas anders, und zwar weil …</div>
+        <div>Ihr Argument leuchtet mir ein, dennoch würde ich einwenden, dass …</div>
+        <div>Das mag in Einzelfällen zutreffen, generell allerdings …</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Nachfragen und einbeziehen</h4>
+      <div class="rm">
+        <div>Wie sehen Sie das denn im Hinblick auf …?</div>
+        <div>Was würden Sie jemandem entgegnen, der behauptet, …?</div>
+        <div>Habe ich Sie richtig verstanden, dass …?</div>
+      </div>
+    </div>
+    <div class="card railed">
+      <h4>Zu einem Ergebnis kommen</h4>
+      <div class="rm">
+        <div>Könnten wir uns darauf verständigen, dass …?</div>
+        <div>Offenbar sind wir uns zumindest in einem Punkt einig: …</div>
+        <div>Als Kompromiss ließe sich vielleicht …</div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>Der wichtigste Hinweis für die Paarprüfung:</b> Die andere Person ist keine Konkurrenz. Wer sie einbezieht, Fragen stellt und an ihre Beiträge anknüpft, bekommt <em>mehr</em> Punkte im Kriterium Interaktion — und gibt ihr zugleich die Gelegenheit, dasselbe zu tun.</p>
+</section>
+
+<section class="sec" id="sprechen-bew" data-mod="sprechen">
+  <div class="eyebrow"><strong>Sprechen</strong><span class="dot">·</span><span>Bewertung</span></div>
+  <h2>Die Bewertungskriterien im Modul Sprechen</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Kriterium</th><th>Bewertet wird</th><th>Gilt für</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Erfüllung</strong></td><td>Sind Aufgabe, Sprachfunktionen und Register umgesetzt?</td><td>Teil 1 und 2</td></tr>
+        <tr><td><strong>Kohärenz</strong></td><td>Ist der Vortrag klar gegliedert und verknüpft?</td><td>nur Teil 1</td></tr>
+        <tr><td><strong>Interaktion</strong></td><td>Wird auf die Gesprächspartnerin eingegangen?</td><td>nur Teil 2</td></tr>
+        <tr><td><strong>Wortschatz</strong></td><td>Spektrum und Treffsicherheit des Ausdrucks</td><td>Teil 1 und 2</td></tr>
+        <tr><td><strong>Strukturen</strong></td><td>Komplexität und Korrektheit von Morphologie und Syntax</td><td>Teil 1 und 2</td></tr>
+        <tr><td><strong>Aussprache</strong></td><td>Satzmelodie, Wortakzent, einzelne Laute</td><td>beide Teile gemeinsam</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Grundprinzip der Bewertung:</b> Zuerst wird gesehen, was die Leistung <em>positiv</em> auszeichnet — erst danach werden die Fehler betrachtet. Unterschieden wird zwischen kleinen formalen Fehlern, die das Verständnis nicht beeinträchtigen, und solchen, die es stören. Ein Akzent ist unproblematisch; eine falsche Konjunktion wiegt schwerer als ein falscher Artikel.</p>
+</section>
+
+<section class="sec" id="quiz-sprechen" data-mod="sprechen">
+  <div class="eyebrow"><strong>Kontrolle</strong><span class="dot">·</span><span>Modul Sprechen</span></div>
+  <h2>Wissenskontrolle: Sprechen</h2>
+  <div class="quiz" data-quiz>
+    <div class="q">
+      <p class="stem">1. Welches Kriterium wird <em>ausschließlich</em> in Teil 2 bewertet?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Kohärenz wird im Vortrag bewertet, also in Teil 1."><b>A</b><span>Kohärenz</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Interaktion ist das Kriterium der Diskussion — dort zählt, ob Sie auf die andere Person eingehen."><b>B</b><span>Interaktion</span></button>
+        <button class="opt" data-c="0" data-why="Aussprache wird für beide Teile gemeinsam bewertet."><b>C</b><span>Aussprache</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">2. Sie haben in der Vorbereitung einen vollständigen Vortragstext ausformuliert und lesen ihn in der Prüfung ab. Wie wirkt sich das aus?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Sprachlich mag der Text sauber sein — die Prüfung verlangt aber ausdrücklich freies Sprechen."><b>A</b><span>Positiv — der Text ist ja sprachlich korrekt</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Notizen dürfen mitgenommen werden, gesprochen wird aber frei. Abgelesene Texte kosten Punkte, und die 20 Minuten reichen ohnehin nicht für eine Ausformulierung."><b>B</b><span>Negativ — verlangt ist freies Sprechen; außerdem reicht die Zeit dafür nicht</span></button>
+        <button class="opt" data-c="0" data-why="Notizen sind ausdrücklich erlaubt und dürfen mit in den Prüfungsraum genommen werden — nur ablesen soll man nicht."><b>C</b><span>Neutral — Notizen sind ohnehin verboten</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="q">
+      <p class="stem">3. Ihre Gesprächspartnerin bringt in Teil 2 ein Argument, das Sie überzeugend finden. Was ist die beste Reaktion?</p>
+      <div class="opts">
+        <button class="opt" data-c="0" data-why="Wer nur zustimmt, liefert keinen eigenen Beitrag — im Kriterium Erfüllung fehlt dann die eigene Position."><b>A</b><span>Kurz zustimmen und schweigen</span></button>
+        <button class="opt" data-c="0" data-why="Am Beitrag der anderen Person vorbeizureden ist genau das, was das Kriterium Interaktion abstraft."><b>B</b><span>Das eigene vorbereitete Argument trotzdem vortragen</span></button>
+        <button class="opt" data-c="1" data-why="Richtig. Aufgreifen, zustimmen und weiterführen zeigt Interaktion und Erfüllung zugleich: „Da stimme ich Ihnen zu, würde aber noch ergänzen, dass …“"><b>C</b><span>Zustimmen, das Argument aufgreifen und um einen eigenen Aspekt ergänzen</span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DER WEG ============ -->
+
+<section class="sec" id="fahrplan">
+  <div class="eyebrow"><strong>Der Weg dahin</strong><span class="dot">·</span><span>12 Wochen</span></div>
+  <h2>Der 12-Wochen-Fahrplan</h2>
+  <p class="lead">Vier Phasen zu je drei Wochen. Die Reihenfolge ist bewusst: erst Sprache aufbauen, dann Format trainieren, zuletzt unter Prüfungsbedingungen üben.</p>
+  <div>
+    <div class="phase">
+      <div class="wk">Woche 1–3<small>Phase 1</small></div>
+      <div class="card railed">
+        <h4>Diagnose und Fundament</h4>
+        <ul class="tight">
+          <li>Ein vollständiger Modellsatz unter Zeitbedingungen — als Diagnose, nicht als Note.</li>
+          <li>Fehlerprofil erstellen: Welches Modul, welcher Teil, welche Fehlerart?</li>
+          <li>Wortschatzsystem einrichten: Kollokationen statt Einzelwörter, ein Karteikartensystem.</li>
+          <li>Grammatik-Audit: Passiversatz, Konjunktiv II, Partizipialattribute, Nominalisierung.</li>
+          <li>Lesegewohnheit etablieren: täglich ein Artikel aus einer überregionalen Zeitung.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="wk">Woche 4–6<small>Phase 2</small></div>
+      <div class="card railed">
+        <h4>Rezeption: Lesen und Hören</h4>
+        <ul class="tight">
+          <li>Lesen Teil für Teil isoliert trainieren — erst ohne Zeitdruck, ab Woche 5 mit Uhr.</li>
+          <li>Die vier Lesestile bewusst benennen und einüben.</li>
+          <li>Hören: Notizensystem festigen; einmal- und zweimal-Hören getrennt trainieren.</li>
+          <li>Themenfelder <em>Bildung &amp; Wissenschaft</em> und <em>Digitalisierung &amp; KI</em> erschließen.</li>
+          <li>Fehlerlogbuch beginnen: jede falsche Lösung mit Begründung notieren.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="wk">Woche 7–9<small>Phase 3</small></div>
+      <div class="card railed">
+        <h4>Produktion: Schreiben und Sprechen</h4>
+        <ul class="tight">
+          <li>Wöchentlich ein Diskussionsbeitrag und eine E-Mail — mit Korrektur nach den Originalkriterien.</li>
+          <li>Redemittel automatisieren: pro Woche ein Funktionsbereich, bis er ohne Nachdenken sitzt.</li>
+          <li>Wöchentlich ein Vortrag mit Aufnahme und gezielter Selbstkorrektur.</li>
+          <li>Diskussion trainieren: Widersprechen und Kompromisse formulieren.</li>
+          <li>Themenfelder <em>Umwelt</em> und <em>Arbeitswelt &amp; Gesellschaft</em> erschließen.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="wk">Woche 10–12<small>Phase 4</small></div>
+      <div class="card railed">
+        <h4>Prüfungssimulation</h4>
+        <ul class="tight">
+          <li>Zwei vollständige Modellsätze unter Realbedingungen, inklusive Pausen und Antwortbogen.</li>
+          <li>Timing feinjustieren: Wo geht die Zeit verloren, wo ist Puffer?</li>
+          <li>Fehlerlogbuch systematisch durcharbeiten — nur die wiederkehrenden Fehler.</li>
+          <li>Mündliche Generalprobe mit einer dritten Person als Gesprächspartner.</li>
+          <li><strong>Letzte Woche:</strong> keine neuen Themen mehr. Nur konsolidieren, schlafen, ankommen.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="routine">
+  <div class="eyebrow"><strong>Der Weg dahin</strong><span class="dot">·</span><span>Routine</span></div>
+  <h2>Die Wochenroutine</h2>
+  <p class="lead">Ein C1-Niveau entsteht nicht im Unterricht, sondern zwischen den Stunden. Diese Routine ist der eigentliche Kurs.</p>
+  <div class="grid g3">
+    <div class="card railed"><span class="num">Täglich · 45 Min</span>
+      <ul class="plain">
+        <li><strong>20 Min</strong> anspruchsvoller Text — Zeitung, Fachmagazin, Essay</li>
+        <li><strong>15 Min</strong> Hören: Podcast, Radiofeature, Vorlesungsaufnahme</li>
+        <li><strong>10 Min</strong> Karteikarten: Kollokationen wiederholen</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Wöchentlich</span>
+      <ul class="plain">
+        <li>Zwei Schreibaufgaben im Prüfungsformat</li>
+        <li>Ein aufgenommener Vortrag</li>
+        <li>Ein Prüfungsteil unter Zeitdruck</li>
+        <li>Fehlerlogbuch durchgehen</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Monatlich</span>
+      <ul class="plain">
+        <li>Ein vollständiges Modul unter Realbedingungen</li>
+        <li>Fortschritt am Fehlerprofil messen</li>
+        <li>Themenfeld-Wortschatz aktiv abfragen</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><b>Das Fehlerlogbuch:</b> Drei Spalten — <em>Was war falsch</em> · <em>Warum</em> · <em>Richtige Form</em>. Nur wiederkehrende Fehler kommen hinein. Nach vier Wochen zeigt sich ein Muster, und dieses Muster ist der eigentliche Lehrplan.</p>
+</section>
+
+<section class="sec" id="wortschatz">
+  <div class="eyebrow"><strong>Der Weg dahin</strong><span class="dot">·</span><span>Wortschatz</span></div>
+  <h2>Wortschatzarbeit auf C1: Verbindungen statt Vokabeln</h2>
+  <p class="lead">Auf C1 wird nicht bewertet, wie viele Wörter jemand kennt, sondern wie treffend sie verbunden werden. Deshalb wird nie ein Wort allein gelernt.</p>
+  <div class="grid g3">
+    <div class="card railed"><span class="num">Kollokationen</span>
+      <ul class="plain">
+        <li>eine Entscheidung <strong>treffen</strong></li>
+        <li>Kritik <strong>üben</strong></li>
+        <li>eine Rolle <strong>spielen</strong></li>
+        <li>Maßnahmen <strong>ergreifen</strong></li>
+        <li>Bedenken <strong>äußern</strong></li>
+        <li>ein Risiko <strong>eingehen</strong></li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Nomen-Verb-Verbindungen</span>
+      <ul class="plain">
+        <li>in Aussicht stellen</li>
+        <li>zur Verfügung stehen</li>
+        <li>in Betracht ziehen</li>
+        <li>Anlass geben zu</li>
+        <li>Rücksicht nehmen auf</li>
+        <li>in Frage stellen</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Verben mit Rektion</span>
+      <ul class="plain">
+        <li>hinweisen <strong>auf</strong> + A</li>
+        <li>abhängen <strong>von</strong> + D</li>
+        <li>sich auseinandersetzen <strong>mit</strong> + D</li>
+        <li>beitragen <strong>zu</strong> + D</li>
+        <li>gelten <strong>als</strong> + N</li>
+        <li>sich belaufen <strong>auf</strong> + A</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card railed">
+    <span class="num">Methode</span>
+    <h4>Die Wortfamilie als Karteikarte</h4>
+    <p>Statt <em>„die Entscheidung — решение“</em> steht auf der Karte ein ganzes Netz: <strong>entscheiden</strong> · sich entscheiden für · <strong>die Entscheidung</strong> · eine Entscheidung treffen · entscheidend · ausschlaggebend · <strong>die Entscheidungsfindung</strong>. Genau dieses Netz braucht man im Schreiben, um nicht dreimal dasselbe Wort zu verwenden — und Variation ist ein Bewertungskriterium.</p>
+  </div>
+</section>
+
+<section class="sec" id="themenfelder">
+  <div class="eyebrow"><strong>Der Weg dahin</strong><span class="dot">·</span><span>Themen</span></div>
+  <h2>Vier Themenfelder, die immer wiederkehren</h2>
+  <p class="lead">Prüfungstexte und Sprechanlässe stammen fast durchweg aus diesen Bereichen. Wer zu jedem Feld zehn Kollokationen und drei Argumente parat hat, ist auf jedes Thema vorbereitet.</p>
+  <div class="grid g2">
+    <div class="card railed" style="--mod:var(--m-lesen)">
+      <span class="num">Feld 1</span><h4>Bildung &amp; Wissenschaft</h4>
+      <p>Studienwahl, Chancengleichheit, Hochschulzugang, Forschungsförderung, lebenslanges Lernen.</p>
+      <ul class="plain">
+        <li>der Bildungszugang · die Chancengleichheit · der Numerus clausus</li>
+        <li>Wissen vermitteln · eine Studie durchführen · Erkenntnisse gewinnen</li>
+        <li><em>Streitfrage:</em> Sollte das Studium stärker an den Arbeitsmarkt gekoppelt werden?</li>
+      </ul>
+    </div>
+    <div class="card railed" style="--mod:var(--m-hoeren)">
+      <span class="num">Feld 2</span><h4>Digitalisierung &amp; künstliche Intelligenz</h4>
+      <p>Datenschutz, Automatisierung, soziale Netzwerke, KI in Bildung und Beruf.</p>
+      <ul class="plain">
+        <li>der Datenschutz · die Reichweite · der Algorithmus · die Überwachung</li>
+        <li>Daten erheben · Prozesse automatisieren · Missbrauch vorbeugen</li>
+        <li><em>Streitfrage:</em> Soll der Einsatz von KI im Studium geregelt werden?</li>
+      </ul>
+    </div>
+    <div class="card railed" style="--mod:var(--m-schreiben)">
+      <span class="num">Feld 3</span><h4>Umwelt &amp; Nachhaltigkeit</h4>
+      <p>Klimaschutz, Verkehrswende, Konsum, Energie, individuelle vs. staatliche Verantwortung.</p>
+      <ul class="plain">
+        <li>der Ressourcenverbrauch · die Verkehrswende · der ökologische Fußabdruck</li>
+        <li>Emissionen senken · Anreize schaffen · Maßnahmen ergreifen</li>
+        <li><em>Streitfrage:</em> Verbote oder Anreize — was bewirkt mehr?</li>
+      </ul>
+    </div>
+    <div class="card railed" style="--mod:var(--m-sprechen)">
+      <span class="num">Feld 4</span><h4>Arbeitswelt &amp; Gesellschaft</h4>
+      <p>Homeoffice, Fachkräftemangel, Work-Life-Balance, Migration, demografischer Wandel.</p>
+      <ul class="plain">
+        <li>der Fachkräftemangel · die Vereinbarkeit von Beruf und Familie · die Zuwanderung</li>
+        <li>Arbeitsbedingungen verbessern · Perspektiven eröffnen · Belastung reduzieren</li>
+        <li><em>Streitfrage:</em> Ist die Vier-Tage-Woche ein realistisches Modell?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pruefungstag">
+  <div class="eyebrow"><strong>Der Weg dahin</strong><span class="dot">·</span><span>Prüfungstag</span></div>
+  <h2>Am Prüfungstag</h2>
+  <div class="grid g2">
+    <div class="card railed"><span class="num">Vorher</span>
+      <h4>Was zählt</h4>
+      <ul class="tight">
+        <li>Ausweisdokument einstecken — die Identität wird vor jedem Modul geprüft.</li>
+        <li>Wörterbücher und Mobiltelefone bleiben draußen, in allen Modulen.</li>
+        <li>Am Abend davor nichts Neues mehr lernen. Schlaf schlägt Wiederholung.</li>
+        <li>Zwischen den schriftlichen Modulen liegen mindestens 15 Minuten Pause — einplanen, wirklich hinausgehen.</li>
+      </ul>
+    </div>
+    <div class="card railed"><span class="num">Während</span>
+      <h4>Die drei Regeln</h4>
+      <ul class="tight">
+        <li><strong>Nie ein Feld leer lassen.</strong> Für falsche Lösungen gibt es keinen Abzug.</li>
+        <li><strong>Die Zeit für den Antwortbogen ist heilig.</strong> 5 Minuten im Lesen, 3 im Hören — nicht antasten.</li>
+        <li><strong>Ein verlorener Teil ist kein verlorenes Modul.</strong> Jeder Teil beginnt neu; jedes Modul wird für sich bestanden.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note"><b>Und danach:</b> Die Ergebnisse liegen je nach Prüfungszentrum nach einem Tag bis zu sechs Wochen vor. Nicht bestandene Module können einzeln wiederholt werden — was im Ernstfall bedeutet: ein schwaches Modul kostet einen Termin, nicht das Zertifikat.</p>
+</section>
+
+<footer class="foot">
+  <p>Prüfungswerkstatt C1 · Unterrichtsmaterial zur Vorbereitung auf das modulare Goethe-Zertifikat C1.</p>
+  <p>Angaben zu Format, Dauer, Itemzahlen und Bewertung nach den <em>Durchführungsbestimmungen Goethe-Zertifikat C1</em> (Stand: 1. September 2025) und dem Handbuch <em>Prüfungsziele · Testbeschreibung C1</em> (Goethe-Institut, 2024). Verbindlich sind stets die aktuellen Angaben des jeweiligen Prüfungszentrums.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+document.querySelectorAll("[data-quiz] .q").forEach(function (q) {
+  var fb = q.querySelector(".fb");
+  var opts = Array.prototype.slice.call(q.querySelectorAll(".opt"));
+  opts.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.disabled) return;
+      var right = btn.dataset.c === "1";
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.dataset.c === "1") o.dataset.state = "right";
+      });
+      if (!right) btn.dataset.state = "wrong";
+      fb.innerHTML = (right ? "<b>Richtig. </b>" : "<b>Nicht ganz. </b>") + btn.dataset.why;
+      fb.classList.add("on");
+      fb.style.borderLeftColor = right ? "var(--ok)" : "var(--bad)";
+    });
+  });
+});
+</script>
+
+</body></html>
